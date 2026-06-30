@@ -2,7 +2,7 @@ services:
   app:
     build: .
     ports:
-      - "8000:8000"
+      - "8111:8000"
     environment:
       APP_PASSWORD: ${APP_PASSWORD:-Pass@123}
       SECRET_KEY: ${SECRET_KEY:-replace-this-before-production}
