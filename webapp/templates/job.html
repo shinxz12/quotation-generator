@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<meta http-equiv="refresh" content="{% if job.status in ['generating','uploaded'] %}3{% else %}9999{% endif %}">
+<title>Job {{ job.id }}</title><link rel="stylesheet" href="/static/app.css"></head>
+<body><header><a href="/">← Upload khác</a><strong>{{ job.original_filename }}</strong><a href="/addresses">Địa chỉ</a></header>
+<main><section class="card"><h1>Trạng thái: {{ job.status }}</h1>
+<p>{{ job.unit_count }} đơn vị · hết hạn {{ job.expires_at }}</p>
+{% if job.error_message %}<div class="alert">{{ job.error_message }}</div>{% endif %}
+{% if job.status == 'ready' %}<form method="post" action="/jobs/{{ job.id }}/generate">
+<input type="hidden" name="csrf" value="{{ csrf }}"><button>Tạo hồ sơ ZIP</button></form>{% endif %}
+{% if job.status == 'completed' %}<a class="button" href="/jobs/{{ job.id }}/download">Tải output.zip</a>{% endif %}</section>
+<section class="card"><h2>Đơn vị</h2><div class="table-wrap"><table><thead><tr><th>Tên</th><th>Trước thuế</th><th>VAT</th><th>Sau thuế</th><th>Địa chỉ</th></tr></thead><tbody>
+{% for unit in units %}<tr><td>{{ unit.unit_name }}</td><td>{{ "{:,}".format(unit.pre_tax) }}</td>
+<td>{{ "{:,}".format(unit.vat) }}</td><td>{{ "{:,}".format(unit.after_tax) }}</td><td>
+{% if unit.address_snapshot %}{{ unit.address_snapshot }}{% else %}
+<form method="post" action="/jobs/{{ job.id }}/addresses" class="inline">
+<input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="unit_name" value="{{ unit.unit_name }}">
+<input name="address" placeholder="Nhập địa chỉ mới" required><button>Lưu</button></form>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></section></main></body></html>

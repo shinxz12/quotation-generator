@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      APP_PASSWORD: ${APP_PASSWORD:-Pass@123}
+      SECRET_KEY: ${SECRET_KEY:-replace-this-before-production}
+      DATABASE_PATH: /data/app.db
+      WORK_ROOT: /work/jobs
+      RETENTION_HOURS: 24
+      MAX_UPLOAD_MB: 20
+      SECURE_COOKIE: ${SECURE_COOKIE:-0}
+    volumes:
+      - app_data:/data
+      - app_work:/work
+    restart: unless-stopped
+
+volumes:
+  app_data:
+  app_work:

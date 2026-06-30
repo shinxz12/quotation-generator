@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+.~lock.*
+
+# Application temporary and data files
+.tmp/
+.data/
+.work/
+output/
+new_format/output/
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
+
+# Ignore root level data files (user mentioned there is a lot of garbage)
+/*.xlsx
+/*.docx

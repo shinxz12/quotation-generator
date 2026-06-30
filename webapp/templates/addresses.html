@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Database địa chỉ</title><link rel="stylesheet" href="/static/app.css"></head>
+<body><header><a href="/">← Tạo hồ sơ</a><strong>Database địa chỉ</strong></header><main>
+<section class="card"><h1>Thêm hoặc cập nhật địa chỉ</h1><form method="post">
+<input type="hidden" name="csrf" value="{{ csrf }}"><label>Tên đơn vị<input name="name" required></label>
+<label>Địa chỉ<input name="address" required></label><label>URL nguồn<input name="source_url"></label><button>Lưu địa chỉ</button></form></section>
+<section class="card"><form method="get" class="inline"><input name="q" value="{{ q }}" placeholder="Tìm tên đơn vị"><button>Tìm</button></form>
+<table><thead><tr><th>Đơn vị</th><th>Địa chỉ</th><th>Nguồn</th><th>Xác minh</th></tr></thead><tbody>
+{% for item in addresses %}<tr><td>{{ item.canonical_name }}</td><td>{{ item.address }}</td><td>{{ item.source_type }}</td><td>{{ item.verification_status }}</td></tr>{% endfor %}
+</tbody></table></section></main></body></html>

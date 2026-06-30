@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Tạo hồ sơ</title><link rel="stylesheet" href="/static/app.css"></head>
+<body><header><strong>Tạo hồ sơ báo giá</strong><nav><a href="/addresses">Địa chỉ</a>
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">Đăng xuất</button></form></nav></header>
+<main class="card"><h1>Upload dữ liệu Excel</h1>
+<p class="muted">Dùng cấu trúc giống file <code>fix.xlsx</code>. Hệ thống sẽ kiểm tra số liệu và địa chỉ trước khi tạo hồ sơ.</p>
+{% if error %}<div class="alert">{{ error }}</div>{% endif %}
+<form method="post" action="/jobs" enctype="multipart/form-data">
+<input type="hidden" name="csrf" value="{{ csrf }}"><label>File .xlsx<input type="file" name="file" accept=".xlsx" required></label>
+<button>Phân tích file</button></form></main></body></html>
