@@ -34,7 +34,7 @@ def main():
         if path.is_file() and path.suffix.lower() in ALLOWED_SUFFIXES
     )
     if not files:
-        raise SystemExit("Không tìm thấy hồ sơ trong new_format/output")
+        raise SystemExit("Không tìm thấy hồ sơ trong generator/output")
 
     with zipfile.ZipFile(
         destination,

@@ -12,7 +12,7 @@ from openpyxl import load_workbook
 from docx import Document
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-FORMAT_ROOT = PROJECT_ROOT / "new_format"
+FORMAT_ROOT = PROJECT_ROOT / "generator"
 
 
 def formula_rows(formula):
@@ -95,6 +95,8 @@ def parse_source(path):
             "afterTax": after_tax,
         })
     assign_contract_numbers(units)
+    formula_book.close()
+    value_book.close()
     return units
 
 
@@ -228,6 +230,7 @@ def build_quote(unit, template, destination):
         sheet.cell(row, 7).value = formula
     destination.parent.mkdir(parents=True, exist_ok=True)
     book.save(destination)
+    book.close()
 
 
 def generate_job(input_xlsx, output_root, addresses, template_root=FORMAT_ROOT):
@@ -240,7 +243,8 @@ def generate_job(input_xlsx, output_root, addresses, template_root=FORMAT_ROOT):
         folder = output_root / unit["folderName"]
         folder.mkdir(parents=True, exist_ok=True)
         quote = folder / f"{unit['folderName']}_BG.xlsx"
-        build_quote(unit, template_root / "BG_Xóm Chiếu.xlsx", quote)
+        quote_template = next(template_root.glob("BG_*.xlsx"), template_root / "BG_Xóm Chiếu.xlsx")
+        build_quote(unit, quote_template, quote)
         unit["quoteFile"] = str(quote)
     manifest = output_root / "manifest.json"
     manifest.write_text(json.dumps(units, ensure_ascii=False, indent=2))
@@ -286,6 +290,7 @@ def validate_generated(units, output_root):
         expected_formulas = ["=ROUND(G26*12%,0)", "=G26+G27", "=ROUND(G28*8%,0)", "=G28+G29"]
         if [sheet[f"G{row}"].value for row in range(27, 31)] != expected_formulas:
             errors.append(f"{unit['name']}: công thức tổng không đúng")
+        book.close()
         expected_money = f"{unit['afterTax']:,}"
         for path in (contract, acceptance):
             text = document_text(path)

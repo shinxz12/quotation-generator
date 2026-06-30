@@ -9,7 +9,7 @@ function arg(name, fallback) {
   return index >= 0 ? process.argv[index + 1] : fallback;
 }
 
-const root = path.resolve(arg("--root", "/Users/riley/workspaces/baogia/new_format"));
+const root = path.resolve(arg("--root", "/Users/riley/workspaces/baogia/generator"));
 const outputRoot = path.resolve(arg("--output", path.join(root, "output")));
 const source = path.resolve(arg("--input", path.join(root, "fix.xlsx")));
 const template = path.resolve(arg("--template", path.join(root, "BG_Xóm Chiếu.xlsx")));

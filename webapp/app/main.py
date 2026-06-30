@@ -30,7 +30,7 @@ async def cleanup_loop():
 async def lifespan(app):
     database.initialize()
     if not database.list_addresses():
-        from new_format.generate_docs import ADDRESSES
+        from generator.generate_docs import ADDRESSES
         for name, address in ADDRESSES.items():
             database.upsert_address(
                 name, address, "secondary", None, "needs_review", aliases=[name]

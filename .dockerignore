@@ -2,9 +2,9 @@
 .data
 .work
 .tmp
-new_format/output
-new_format/node_modules
-new_format/ho_so_21_don_vi_windows.zip
+generator/output
+generator/node_modules
+generator/ho_so_21_don_vi_windows.zip
 **/__pycache__
 **/*.pyc
 docs

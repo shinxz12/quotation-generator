@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Generate and verify 21 complete quotation/contract/acceptance sets from `new_format/fix.xlsx`.
+**Goal:** Generate and verify 21 complete quotation/contract/acceptance sets from `generator/fix.xlsx`.
 
 **Architecture:** A focused Python generator reads formula structure and cached values from the source workbook, normalizes each unit into a typed data model, then copies and patches the three Xóm Chiếu templates. A separate validator reopens all outputs and compares their financial values and identifying text with a JSON manifest created from the source.
 
@@ -13,8 +13,8 @@
 ### Task 1: Lock source parsing and financial rules
 
 **Files:**
-- Create: `new_format/tests/test_generator.py`
-- Create: `new_format/generate_sets.py`
+- Create: `generator/tests/test_generator.py`
+- Create: `generator/generate_sets.py`
 
 - [ ] **Step 1: Write failing tests**
 
@@ -22,8 +22,8 @@ Add tests asserting that parsing `fix.xlsx` yields 21 units, that Xóm Chiếu r
 
 - [ ] **Step 2: Run tests and verify RED**
 
-Run: bundled Python `-m unittest new_format.tests.test_generator -v`.
-Expected: import failure because `new_format.generate_sets` does not exist.
+Run: bundled Python `-m unittest generator.tests.test_generator -v`.
+Expected: import failure because `generator.generate_sets` does not exist.
 
 - [ ] **Step 3: Implement minimal parser**
 
@@ -37,8 +37,8 @@ Expected: all parser and reconciliation tests pass.
 ### Task 2: Map and patch the three templates
 
 **Files:**
-- Modify: `new_format/tests/test_generator.py`
-- Modify: `new_format/generate_sets.py`
+- Modify: `generator/tests/test_generator.py`
+- Modify: `generator/generate_sets.py`
 
 - [ ] **Step 1: Add failing template tests**
 
@@ -59,10 +59,10 @@ Expected: single-set structural tests pass.
 ### Task 3: Generate all 21 sets and manifest
 
 **Files:**
-- Modify: `new_format/tests/test_generator.py`
-- Modify: `new_format/generate_sets.py`
-- Create: `new_format/output/manifest.json`
-- Create: 63 final artifacts under `new_format/output/<DDMM>_<unit>/`
+- Modify: `generator/tests/test_generator.py`
+- Modify: `generator/generate_sets.py`
+- Create: `generator/output/manifest.json`
+- Create: 63 final artifacts under `generator/output/<DDMM>_<unit>/`
 
 - [ ] **Step 1: Add failing batch tests**
 
@@ -83,8 +83,8 @@ Expected: all batch tests pass.
 ### Task 4: Numeric and structural QA
 
 **Files:**
-- Create: `new_format/validate_outputs.py`
-- Create: `new_format/tests/test_outputs.py`
+- Create: `generator/validate_outputs.py`
+- Create: `generator/tests/test_outputs.py`
 
 - [ ] **Step 1: Add failing validation tests**
 
@@ -106,7 +106,7 @@ Expected: 21/21 sets reconcile and no formula-error tokens are found.
 
 **Files:**
 - Modify as needed: generated artifacts or template writer logic
-- Create internally: `.tmp/new_format_qa/`
+- Create internally: `.tmp/generator_qa/`
 
 - [ ] **Step 1: Render every quotation**
 
@@ -127,11 +127,11 @@ Patch generator logic, regenerate affected artifacts, rerun numeric validation, 
 ### Task 6: Final verification and handoff
 
 **Files:**
-- Final: `new_format/output/`
+- Final: `generator/output/`
 
 - [ ] **Step 1: Run the full test suite**
 
-Run bundled Python unittest discovery for `new_format/tests`.
+Run bundled Python unittest discovery for `generator/tests`.
 Expected: all tests pass.
 
 - [ ] **Step 2: Run final output validator**
@@ -144,4 +144,4 @@ Compare hashes captured before generation with hashes after generation for `fix.
 
 - [ ] **Step 4: Deliver output**
 
-Link `new_format/output/` and summarize counts and validation results.
+Link `generator/output/` and summarize counts and validation results.

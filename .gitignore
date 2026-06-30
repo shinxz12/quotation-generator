@@ -22,7 +22,7 @@ node_modules/
 .data/
 .work/
 output/
-new_format/output/
+generator/output/
 
 # Archives
 *.zip

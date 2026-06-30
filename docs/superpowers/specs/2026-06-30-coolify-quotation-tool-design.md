@@ -5,7 +5,7 @@
 Xây dựng web tool nội bộ cho phép:
 
 1. Đăng nhập bằng một mật khẩu dùng chung.
-2. Upload một file dữ liệu `.xlsx` theo cấu trúc `new_format/fix.xlsx`.
+2. Upload một file dữ liệu `.xlsx` theo cấu trúc `generator/fix.xlsx`.
 3. Phân tích số liệu và kiểm tra địa chỉ của từng đơn vị.
 4. Chặn tạo hồ sơ nếu còn thiếu địa chỉ.
 5. Cho phép bổ sung/sửa địa chỉ và lưu lâu dài vào SQLite.

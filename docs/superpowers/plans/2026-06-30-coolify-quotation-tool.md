@@ -13,12 +13,12 @@
 ### Task 1: Parameterize the generation pipeline
 
 **Files:**
-- Modify: `new_format/generate_quotes.mjs`
-- Modify: `new_format/generate_docs.py`
-- Modify: `new_format/validate_outputs.py`
-- Modify: `new_format/package_for_windows.py`
-- Test: `new_format/tests/generator.test.mjs`
-- Create: `new_format/tests/test_pipeline.py`
+- Modify: `generator/generate_quotes.mjs`
+- Modify: `generator/generate_docs.py`
+- Modify: `generator/validate_outputs.py`
+- Modify: `generator/package_for_windows.py`
+- Test: `generator/tests/generator.test.mjs`
+- Create: `generator/tests/test_pipeline.py`
 
 - [ ] Add failing tests for arbitrary input/output/template/address paths.
 - [ ] Run tests and verify failures are caused by fixed paths.

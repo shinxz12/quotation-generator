@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { parseSource, assignContractNumbers } from "../lib/source.mjs";
 import { numberToVietnamese, outputFolderName } from "../lib/naming.mjs";
 
-const source = "/Users/riley/workspaces/baogia/new_format/fix.xlsx";
+const source = "/Users/riley/workspaces/baogia/generator/fix.xlsx";
 
 test("parses 21 units and reconciles source totals", async () => {
   const units = await parseSource(source);

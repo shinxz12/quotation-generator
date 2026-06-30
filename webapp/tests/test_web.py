@@ -45,7 +45,7 @@ class WebTests(unittest.TestCase):
                 "UPDATE addresses SET active=0 WHERE normalized_name=?",
                 ("ubnd xã bình chánh",),
             )
-        with Path("new_format/fix.xlsx").open("rb") as handle:
+        with Path("generator/fix.xlsx").open("rb") as handle:
             response = self.client.post(
                 "/jobs", data={"csrf": csrf},
                 files={"file": ("fix.xlsx", handle, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")},
@@ -65,7 +65,7 @@ class WebTests(unittest.TestCase):
 
     def test_ready_job_generates_downloadable_utf8_zip(self):
         csrf = self.login()
-        with Path("new_format/fix.xlsx").open("rb") as handle:
+        with Path("generator/fix.xlsx").open("rb") as handle:
             response = self.client.post(
                 "/jobs", data={"csrf": csrf},
                 files={"file": ("fix.xlsx", handle, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")},

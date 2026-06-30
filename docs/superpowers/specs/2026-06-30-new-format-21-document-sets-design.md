@@ -1,8 +1,8 @@
-# Thiết kế tạo 21 bộ hồ sơ từ `new_format/fix.xlsx`
+# Thiết kế tạo 21 bộ hồ sơ từ `generator/fix.xlsx`
 
 ## Mục tiêu
 
-Tạo 21 bộ hồ sơ trong `new_format/output/`. Mỗi đơn vị có một thư mục riêng chứa:
+Tạo 21 bộ hồ sơ trong `generator/output/`. Mỗi đơn vị có một thư mục riêng chứa:
 
 - Báo giá `.xlsx`
 - Hợp đồng dịch vụ `.docx`
@@ -10,7 +10,7 @@ Tạo 21 bộ hồ sơ trong `new_format/output/`. Mỗi đơn vị có một th
 
 ## Nguồn dữ liệu chuẩn
 
-`new_format/fix.xlsx` là nguồn chuẩn duy nhất cho:
+`generator/fix.xlsx` là nguồn chuẩn duy nhất cho:
 
 - Thứ tự đơn vị
 - Ngày lập hồ sơ
@@ -40,7 +40,7 @@ Không lấy lại số tiền đã tính từ `generate.py` hoặc các file đ
 ## Cấu trúc đầu ra
 
 ```text
-new_format/output/
+generator/output/
 └── <DDMM>_<Tên đơn vị>/
     ├── <DDMM>_<Tên đơn vị>_BG.xlsx
     ├── <DDMM>_<Tên đơn vị>_HDDV.docx

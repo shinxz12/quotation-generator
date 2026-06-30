@@ -4,7 +4,7 @@ from pathlib import Path
 
 from docx import Document
 
-ROOT = Path("/Users/riley/workspaces/baogia/new_format/output")
+ROOT = Path("/Users/riley/workspaces/baogia/generator/output")
 
 
 def doc_text(path):

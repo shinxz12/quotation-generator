@@ -18,7 +18,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY webapp ./webapp
-COPY new_format ./new_format
+COPY generator ./generator
 
 RUN mkdir -p /data /work/jobs && \
     useradd --create-home --uid 10001 appuser && \
