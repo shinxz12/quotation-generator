@@ -1,32 +1,738 @@
 [
-  {"name":"UBND Phường Tân Định","address":"58B Nguyễn Đình Chiểu, Phường Tân Định, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Tân Định"]},
-  {"name":"UBND Phường Sài Gòn","address":"45-47 Lê Duẩn, Phường Sài Gòn, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Sài Gòn"]},
-  {"name":"UBND Phường Bến Thành","address":"92 Nguyễn Trãi, Phường Bến Thành, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Bến Thành"]},
-  {"name":"UBND Phường Cầu Ông Lãnh","address":"105 Trần Đình Xu, Phường Cầu Ông Lãnh, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Cầu Ông Lãnh"]},
-  {"name":"UBND Phường Bàn Cờ","address":"611/20 Điện Biên Phủ, Phường Bàn Cờ, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Bàn Cờ"]},
-  {"name":"UBND Phường Xuân Hòa","address":"99 Trần Quốc Thảo, Phường Xuân Hòa, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Xuân Hòa"]},
-  {"name":"UBND Phường Nhiêu Lộc","address":"82 Bà Huyện Thanh Quan, Phường Nhiêu Lộc, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Nhiêu Lộc"]},
-  {"name":"UBND Phường Vĩnh Hội","address":"130 Đường 46, Phường Vĩnh Hội, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Vĩnh Hội"]},
-  {"name":"UBND Phường Khánh Hội","address":"531 Vĩnh Khánh, Phường Khánh Hội, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Khánh Hội"]},
-  {"name":"UBND Phường Xóm Chiếu","address":"18 Đoàn Như Hài, Phường Xóm Chiếu, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Xóm Chiếu","UBND Xóm Chiếu"]},
-  {"name":"UBND Phường Chợ Quán","address":"53A Trần Phú, Phường Chợ Quán, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Chợ Quán"]},
-  {"name":"UBND Phường An Đông","address":"45 Phước Hưng, Phường An Đông, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường An Đông"]},
-  {"name":"UBND Phường Chợ Lớn","address":"527 Hồng Bàng, Phường Chợ Lớn, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Chợ Lớn"]},
-  {"name":"UBND Phường Bình Tiên","address":"107 Cao Văn Lầu, Phường Bình Tiên, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Bình Tiên"]},
-  {"name":"UBND Phường Bình Tây","address":"154 Tháp Mười, Phường Bình Tây, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Bình Tây"]},
-  {"name":"UBND Phường Bình Phú","address":"15 Chợ Lớn, Phường Bình Phú, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Bình Phú"]},
-  {"name":"UBND Phường Phú Lâm","address":"152 Đặng Nguyên Cẩn, Phường Phú Lâm, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Phú Lâm"]},
-  {"name":"UBND Phường Tân Hưng","address":"9 Đường 2A, Phường Tân Hưng, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Tân Hưng"]},
-  {"name":"UBND Phường Tân Thuận","address":"342 Huỳnh Tấn Phát, Phường Tân Thuận, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Tân Thuận"]},
-  {"name":"UBND Phường Phú Thuận","address":"1203 Huỳnh Tấn Phát, Phường Phú Thuận, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Phú Thuận"]},
-  {"name":"UBND Phường Tân Mỹ","address":"7 Đường Tân Phú, Phường Tân Mỹ, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Tân Mỹ"]},
-  {"name":"UBND Phường Chánh Hưng","address":"39 Dương Bạch Mai, Phường Chánh Hưng, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Chánh Hưng"]},
-  {"name":"UBND Phường Bình Đông","address":"1094 Tạ Quang Bửu, Phường Bình Đông, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Bình Đông"]},
-  {"name":"UBND Phường Phú Định","address":"184 Lưu Hữu Phước, Phường Phú Định, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Phú Định"]},
-  {"name":"UBND Phường Diên Hồng","address":"1A Thành Thái, Phường Diên Hồng, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Diên Hồng"]},
-  {"name":"UBND Phường Hòa Hưng","address":"A8 Châu Thới, Phường Hòa Hưng, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Hòa Hưng"]},
-  {"name":"UBND Phường Vườn Lài","address":"168 Hùng Vương, Phường Vườn Lài, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Vườn Lài"]},
-  {"name":"UBND Phường Minh Phụng","address":"183A Lý Nam Đế, Phường Minh Phụng, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Minh Phụng"]},
-  {"name":"UBND Phường Bình Thới","address":"270 Bình Thới, Phường Bình Thới, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Bình Thới"]},
-  {"name":"UBND Phường Hòa Bình","address":"347 Lạc Long Quân, Phường Hòa Bình, TP. Hồ Chí Minh","source_type":"official","source_url":"https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html","verification_status":"needs_review","aliases":["Phường Hòa Bình"]}
+  {
+    "name": "UBND Phường Tân Định",
+    "address": "58B Nguyễn Đình Chiểu, Phường Tân Định, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Tân Định"
+    ]
+  },
+  {
+    "name": "UBND Phường Sài Gòn",
+    "address": "Số 45-47 Lê Duẩn, Phường Sài Gòn, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Sài Gòn"
+    ]
+  },
+  {
+    "name": "UBND Phường Bến Thành",
+    "address": "92 Nguyễn Trãi, Phường Bến Thành, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Bến Thành"
+    ]
+  },
+  {
+    "name": "UBND Phường Cầu Ông Lãnh",
+    "address": "Số 105 Trần Đình Xu, Phường Cầu Ông Lãnh, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Cầu Ông Lãnh"
+    ]
+  },
+  {
+    "name": "UBND Phường Bàn Cờ",
+    "address": "611/20 Điện Biên Phủ, Phường Bàn Cờ, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Bàn Cờ"
+    ]
+  },
+  {
+    "name": "UBND Phường Xuân Hòa",
+    "address": "99 Trần Quốc Thảo, Phường Xuân Hòa, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Xuân Hòa"
+    ]
+  },
+  {
+    "name": "UBND Phường Nhiêu Lộc",
+    "address": "82 Bà Huyện Thanh Quan, Phường Nhiêu Lộc, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Nhiêu Lộc"
+    ]
+  },
+  {
+    "name": "UBND Phường Vĩnh Hội",
+    "address": "130 Đường 46, Phường Vĩnh Hội, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Vĩnh Hội"
+    ]
+  },
+  {
+    "name": "UBND Phường Khánh Hội",
+    "address": "531 Vĩnh Khánh, Phường Khánh Hội, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Khánh Hội"
+    ]
+  },
+  {
+    "name": "UBND Phường Xóm Chiếu",
+    "address": "Số 18 Đoàn Như Hài, Phường Xóm Chiếu, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Xóm Chiếu",
+      "UBND Xóm Chiếu"
+    ]
+  },
+  {
+    "name": "UBND Phường Chợ Quán",
+    "address": "53A Trần Phú, Phường Chợ Quán, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Chợ Quán"
+    ]
+  },
+  {
+    "name": "UBND Phường An Đông",
+    "address": "45 Phước Hưng, Phường An Đông, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường An Đông"
+    ]
+  },
+  {
+    "name": "UBND Phường Chợ Lớn",
+    "address": "527 Hồng Bàng, Phường Chợ Lớn, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Chợ Lớn"
+    ]
+  },
+  {
+    "name": "UBND Phường Bình Tiên",
+    "address": "107 Cao Văn Lầu, Phường Bình Tiên, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Bình Tiên"
+    ]
+  },
+  {
+    "name": "UBND Phường Bình Tây",
+    "address": "154 Tháp Mười, Phường Bình Tây, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Bình Tây"
+    ]
+  },
+  {
+    "name": "UBND Phường Bình Phú",
+    "address": "15 Chợ Lớn, Phường Bình Phú, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Bình Phú"
+    ]
+  },
+  {
+    "name": "UBND Phường Phú Lâm",
+    "address": "152 Đặng Nguyên Cẩn, Phường Phú Lâm, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Phú Lâm"
+    ]
+  },
+  {
+    "name": "UBND Phường Tân Hưng",
+    "address": "Số 9 Đường 2A, Phường Tân Hưng, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Tân Hưng"
+    ]
+  },
+  {
+    "name": "UBND Phường Tân Thuận",
+    "address": "342 Huỳnh Tấn Phát, Phường Tân Thuận, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Tân Thuận"
+    ]
+  },
+  {
+    "name": "UBND Phường Phú Thuận",
+    "address": "1203 Huỳnh Tấn Phát, Phường Phú Thuận, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Phú Thuận"
+    ]
+  },
+  {
+    "name": "UBND Phường Tân Mỹ",
+    "address": "7 Đường Tân Phú, Phường Tân Mỹ, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Tân Mỹ"
+    ]
+  },
+  {
+    "name": "UBND Phường Chánh Hưng",
+    "address": "39 Dương Bạch Mai, Phường Chánh Hưng, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Chánh Hưng"
+    ]
+  },
+  {
+    "name": "UBND Phường Bình Đông",
+    "address": "1094 Tạ Quang Bửu, Phường Bình Đông, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Bình Đông"
+    ]
+  },
+  {
+    "name": "UBND Phường Phú Định",
+    "address": "184 Lưu Hữu Phước, Phường Phú Định, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Phú Định"
+    ]
+  },
+  {
+    "name": "UBND Phường Diên Hồng",
+    "address": "1A Thành Thái, Phường Diên Hồng, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Diên Hồng"
+    ]
+  },
+  {
+    "name": "UBND Phường Hòa Hưng",
+    "address": "A8 Châu Thới, Phường Hòa Hưng, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Hòa Hưng"
+    ]
+  },
+  {
+    "name": "UBND Phường Vườn Lài",
+    "address": "168 Hùng Vương, Phường Vườn Lài, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Vườn Lài"
+    ]
+  },
+  {
+    "name": "UBND Phường Minh Phụng",
+    "address": "183A Lý Nam Đế, Phường Minh Phụng, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Minh Phụng"
+    ]
+  },
+  {
+    "name": "UBND Phường Bình Thới",
+    "address": "270 Bình Thới, Phường Bình Thới, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Bình Thới"
+    ]
+  },
+  {
+    "name": "UBND Phường Hòa Bình",
+    "address": "347 Lạc Long Quân, Phường Hòa Bình, TP. Hồ Chí Minh",
+    "source_type": "official",
+    "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/danh-sach-cac-trung-tam-phuc-vu-hanh-chinh-cong-cap-xa-tai-tp-hcm-tu-01-7-2025-13158.html",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Hòa Bình"
+    ]
+  },
+  {
+    "name": "Trung Tâm Hành Chính Công",
+    "address": "Số 86 Lê Thánh Tôn, Phường Bến Nghé, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Bà Điểm",
+    "address": "Số 14/9 Phan Văn Hớn, Xã Bà Điểm, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Bàn cờ",
+    "address": "Số 296-298 Nguyễn Thiện Thuật, Phường Bàn Cờ, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Bình Lợi Trung",
+    "address": "355 Nơ Trang Long, Phường Bình Lợi Trung, TP. Hồ Chí Minh",
+    "source_type": "manual",
+    "verification_status": "verified"
+  },
+  {
+    "name": "UBND Gia Định",
+    "address": "Số 58 Hoàng Hoa Thám, Phường Gia Định, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Hòa Hưng",
+    "address": "TT20 đường Tam Đảo, Phường Hòa Hưng, TP. Hồ Chí Minh",
+    "source_type": "manual",
+    "verification_status": "verified"
+  },
+  {
+    "name": "UBND Hạnh Thông",
+    "address": "Số 306 Nguyễn Văn Nghi, Phường Hạnh Thông, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Long Sơn",
+    "address": "Thôn 1, Xã Long Sơn, TP. Hồ Chí Minh",
+    "source_type": "manual",
+    "verification_status": "verified"
+  },
+  {
+    "name": "UBND Minh Phụng",
+    "address": "Số 139B Thuận Kiều, Phường Minh Phụng, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Phường Bình Dã",
+    "address": "Hàng 1, Ấp Vĩnh Bình, Xã Bình Giã, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Bình Dã"
+    ]
+  },
+  {
+    "name": "UBND Phường Bình Hưng",
+    "address": "Số A10/26A Đường Số 10, Xã Bình Hưng, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Bình Hưng"
+    ]
+  },
+  {
+    "name": "UBND Phường Bình Lợi Trung",
+    "address": "355 Nơ Trang Long, Phường Bình Lợi Trung, TP. Hồ Chí Minh",
+    "source_type": "manual",
+    "verification_status": "verified",
+    "aliases": [
+      "Phường Bình Lợi Trung"
+    ]
+  },
+  {
+    "name": "UBND Phường Bình Tân",
+    "address": "43 Đ. Số 16, Phường Bình Tân, TP. Hồ Chí Minh",
+    "source_type": "manual",
+    "verification_status": "verified",
+    "aliases": [
+      "Phường Bình Tân"
+    ]
+  },
+  {
+    "name": "UBND Phường Bảy Hiền",
+    "address": "Số 1129/20 Lạc Long Quân, Phường Bảy Hiền, TP. Hồ Chí Minh",
+    "source_type": "manual",
+    "verification_status": "verified",
+    "aliases": [
+      "Phường Bảy Hiền"
+    ]
+  },
+  {
+    "name": "UBND Phường Cầu Kiệu",
+    "address": "18 Đ. Đoàn Thị Điểm, Phường Cầu Kiệu, TP. Hồ Chí Minh",
+    "source_type": "manual",
+    "verification_status": "verified",
+    "aliases": [
+      "Phường Cầu Kiệu"
+    ]
+  },
+  {
+    "name": "UBND Phường Dĩ An",
+    "address": "Đường Số 10, Phường Dĩ An, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Dĩ An"
+    ]
+  },
+  {
+    "name": "UBND Phường Hưng Long",
+    "address": "Số 564 Đoàn Nguyễn Tuấn, Xã Hưng Long, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Hưng Long"
+    ]
+  },
+  {
+    "name": "UBND Phường Lái Thiêu",
+    "address": "Khu Phố Chợ, Phường Lái Thiêu, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Lái Thiêu"
+    ]
+  },
+  {
+    "name": "UBND Phường Phú Hòa Đông",
+    "address": "Số 269 Tỉnh Lộ 8, Xã Phú Hòa Đông, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Phú Hòa Đông"
+    ]
+  },
+  {
+    "name": "UBND Phường Phú Mỹ",
+    "address": "Số 412 Đường Độc Lập, phường Phú Mỹ, TP. Hồ Chí Minh",
+    "source_type": "manual",
+    "verification_status": "verified",
+    "aliases": [
+      "Phường Phú Mỹ"
+    ]
+  },
+  {
+    "name": "UBND Phường Phú Nhuận",
+    "address": "Số 159 Nguyễn Văn Trỗi, Phường Phú Nhuận, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Phú Nhuận"
+    ]
+  },
+  {
+    "name": "UBND Phường Phú Thọ",
+    "address": "Số 233-235 Lê Đại Hành, Phường Phú Thọ, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review",
+    "aliases": [
+      "Phường Phú Thọ"
+    ]
+  },
+  {
+    "name": "UBND Phường Phước Hải",
+    "address": "Ấp Hội Mỹ, Xã Phước Hải, TP Hồ Chí Minh",
+    "source_type": "manual",
+    "verification_status": "verified",
+    "aliases": [
+      "Phường Phước Hải"
+    ]
+  },
+  {
+    "name": "UBND Phường Phước Long",
+    "address": "số 183 đường Đỗ Xuân Hợp, Khu phố 4, phường Phước Long, TP. HCM",
+    "source_type": "manual",
+    "verification_status": "verified",
+    "aliases": [
+      "Phường Phước Long"
+    ]
+  },
+  {
+    "name": "UBND Phường Thạnh Mỹ Tây",
+    "address": "85/16 Phạm Viết Chánh, Phường Thạnh Mỹ Tây, TP. Hồ Chí Minh",
+    "source_type": "manual",
+    "verification_status": "verified",
+    "aliases": [
+      "Phường Thạnh Mỹ Tây"
+    ]
+  },
+  {
+    "name": "UBND Phường Thới An",
+    "address": "Số 340 Lê Văn Khương, Phường Thới An, TP. Hồ Chí Minh",
+    "source_type": "manual",
+    "verification_status": "verified",
+    "aliases": [
+      "Phường Thới An"
+    ]
+  },
+  {
+    "name": "UBND Phường Tân Bình",
+    "address": "Số 387A Trường Chinh, Phường Tân Bình, TP. Hồ Chí Minh",
+    "source_type": "manual",
+    "verification_status": "verified",
+    "aliases": [
+      "Phường Tân Bình"
+    ]
+  },
+  {
+    "name": "UBND Phường Tân Sơn",
+    "address": "Số 822 Trường Chinh, Phường Tân Sơn, TP. Hồ Chí Minh",
+    "source_type": "manual",
+    "verification_status": "verified",
+    "aliases": [
+      "Phường Tân Sơn"
+    ]
+  },
+  {
+    "name": "UBND Phường Vĩnh Lộc",
+    "address": "F7/16 Vĩnh Lộc, xã Vĩnh Lộc, TP Hồ Chí Minh",
+    "source_type": "manual",
+    "verification_status": "verified",
+    "aliases": [
+      "Phường Vĩnh Lộc"
+    ]
+  },
+  {
+    "name": "UBND Phường Đức Nhuận",
+    "address": "744 Nguyễn Kiệm, Phường Đức Nhuận, TP. Hồ Chí Minh",
+    "source_type": "manual",
+    "verification_status": "verified",
+    "aliases": [
+      "Phường Đức Nhuận"
+    ]
+  },
+  {
+    "name": "UBND Tân Thuận",
+    "address": "Số 342 Huỳnh Tấn Phát, Phường Tân Thuận, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Tân Định",
+    "address": "Số 58B Nguyễn Đình Chiểu, Phường Tân Định, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Xuân Hòa",
+    "address": "Số 99-99A Trần Quốc Thảo, Phường Xuân Hòa, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Xuân Thới Sơn",
+    "address": "Số 1A Đường Lê Thị Kim, Xã Xuân Thới Sơn, TP. Hồ Chí Minh",
+    "source_type": "manual",
+    "verification_status": "verified"
+  },
+  {
+    "name": "UBND Xã Bình Chánh",
+    "address": "Số 345 Đường Trịnh Như Khuê, Xã Bình Chánh, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Nhuận Đức",
+    "address": "Số 1A Đường Bà Thiên, Xã Nhuận Đức, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND xã Củ Chi",
+    "address": "Số 314 Đường Phan Văn Khải, Xã Củ Chi, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Tân Vĩnh Lộc",
+    "address": "Số 2206 Đường Trần Văn Giàu, Xã Tân Vĩnh Lộc, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Bình Qưới",
+    "address": "Số 1 Khu Hành Chính Thanh Đa, Phường Bình Quới, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Tân Mỹ",
+    "address": "Số 7 Tân Phú, Phường Tân Mỹ, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Thới An",
+    "address": "Số 340 Lê Văn Khương, Phường Thới An, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND An Đông",
+    "address": "Số 209 An Dương Vương, Phường An Đông, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Phú Định",
+    "address": "Số 184 Lưu Hữu Phước, Phường Phú Định, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Bàn Cờ",
+    "address": "Số 296-298 Nguyễn Thiện Thuật, Phường Bàn Cờ, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Bình Tiên",
+    "address": "Số 107 Cao Văn Lầu, Phường Bình Tiên, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Thông Tây Hội",
+    "address": "Số 175 Nguyễn Văn Khối, Phường Thông Tây Hội, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Vườn Lài",
+    "address": "Số 168 Hùng Vương, Phường Vườn Lài, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Tân Hòa",
+    "address": "Số 356A Bắc Hải, Phường Tân Hòa, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Phú Thọ Hòa",
+    "address": "Số 146 Độc Lập, Phường Phú Thọ Hòa, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Chợ Quán",
+    "address": "Số 462-464 An Dương Vương, Phường Chợ Quán, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Tăng Nhơn Phú",
+    "address": "Số 29 Lê Văn Việt, Phường Tăng Nhơn Phú, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Tân Sơn Hòa",
+    "address": "Số 291 Lê Văn Sỹ, Phường Tân Sơn Hòa, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Phú Hòa Đông",
+    "address": "Số 269 Tỉnh Lộ 8, Xã Phú Hòa Đông, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Cầu Ông Lãnh",
+    "address": "Số 105 Trần Đình Xu, Phường Cầu Ông Lãnh, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Chánh Hưng",
+    "address": "Số 39 Dương Bạch Mai, Phường Chánh Hưng, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Tân Bình",
+    "address": "Số 387A Trường Chinh, Phường Tân Bình, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Tân Sơn",
+    "address": "Số 822 Trường Chinh, Phường Tân Sơn, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Thạnh Mỹ Tây",
+    "address": "Số 85/16 Phạm Viết Chánh, Phường Thạnh Mỹ Tây, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Bình Tây",
+    "address": "Số 178/7R Hậu Giang, Phường Bình Tây, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Bảy Hiền",
+    "address": "Số 1129/20 Lạc Long Quân, Phường Bảy Hiền, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND Bình Phú",
+    "address": "Số 15 Đường Chợ Lớn, Phường Bình Phú, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  },
+  {
+    "name": "UBND An Hội Tây",
+    "address": "Số 397 Phan Huy Ích, Phường An Hội Tây, TP. Hồ Chí Minh",
+    "source_type": "secondary",
+    "verification_status": "needs_review"
+  }
 ]

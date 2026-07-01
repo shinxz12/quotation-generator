@@ -177,35 +177,48 @@ def copy_row_style(sheet, source_row, target_row):
 def build_quote(unit, template, destination):
     book = load_workbook(template)
     sheet = book[book.sheetnames[0]]
-    for row in range(25, 30):
-        merged = f"B{row}:F{row}"
-        if merged in sheet.merged_cells:
-            sheet.unmerge_cells(merged)
-    sheet.insert_rows(25, 1)
-    for row in range(26, 31):
-        sheet.merge_cells(f"B{row}:F{row}")
-    for row in range(21, 26):
-        merged = f"C{row}:F{row}"
-        if merged in sheet.merged_cells:
-            sheet.unmerge_cells(merged)
 
     details = []
-    romans = ["I", "II", "III", "IV", "V"]
+    romans = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", 
+              "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"]
     for section_index, section in enumerate(unit["sections"]):
         details.append(("section", romans[section_index], section))
         for item_index, item in enumerate(section["items"], 1):
             details.append(("item", item_index, item))
-    if len(details) > 5:
-        raise ValueError(f"{unit['name']}: mẫu báo giá chỉ chứa tối đa 5 dòng chi tiết")
 
-    for offset in range(5):
-        row = 21 + offset
+    N = max(1, len(details))
+    SR = 21
+    TR = 4  # Default number of data rows in template
+
+    # Unmerge all cells from row 21 downwards to avoid corruption
+    merges_to_remove = [m for m in sheet.merged_cells.ranges if m.min_row >= SR]
+    for m in merges_to_remove:
+        try:
+            sheet.unmerge_cells(str(m))
+        except Exception:
+            pass
+
+    # Adjust rows
+    diff = N - TR
+    if diff > 0:
+        sheet.insert_rows(SR + TR, amount=diff)
+    elif diff < 0:
+        sheet.delete_rows(SR + TR + diff, amount=-diff)
+
+    # Fill data
+    for offset in range(N):
+        row = SR + offset
         entry = details[offset] if offset < len(details) else None
+        
+        # Copy style from row 21 (section) or 22 (item)
         copy_row_style(sheet, 21 if entry and entry[0] == "section" else 22, row)
+        
         for column in range(2, 9):
             sheet.cell(row, column).value = None
+            
         if not entry:
             continue
+            
         kind, index, payload = entry
         if kind == "section":
             sheet.merge_cells(f"C{row}:F{row}")
@@ -218,16 +231,25 @@ def build_quote(unit, template, destination):
             for column, value in enumerate(values, 2):
                 sheet.cell(row, column).value = value
 
+    summary_start = SR + N
     labels = ["TỔNG TIỀN", "PHÍ DỊCH VỤ", "TỔNG TIỀN TRƯỚC THUẾ",
               "THUẾ VAT (8%)", "THÀNH TIỀN SAU THUẾ"]
-    item_rows = [str(21 + i) for i, value in enumerate(details) if value[0] == "item"]
+    item_rows = [str(SR + i) for i, value in enumerate(details) if value[0] == "item"]
+    
     formulas = [
-        f"=SUM({','.join('G' + row for row in item_rows)})",
-        "=ROUND(G26*12%,0)", "=G26+G27", "=ROUND(G28*8%,0)", "=G28+G29",
+        f"=SUM({','.join('G' + row for row in item_rows)})" if item_rows else "=0",
+        f"=ROUND(G{summary_start}*12%,0)",
+        f"=G{summary_start}+G{summary_start+1}",
+        f"=ROUND(G{summary_start+2}*8%,0)",
+        f"=G{summary_start+2}+G{summary_start+3}",
     ]
-    for row, label, formula in zip(range(26, 31), labels, formulas):
+    
+    for i, (label, formula) in enumerate(zip(labels, formulas)):
+        row = summary_start + i
+        sheet.merge_cells(f"B{row}:F{row}")
         sheet.cell(row, 2).value = label
         sheet.cell(row, 7).value = formula
+
     destination.parent.mkdir(parents=True, exist_ok=True)
     book.save(destination)
     book.close()
@@ -287,8 +309,16 @@ def validate_generated(units, output_root):
                 errors.append(f"Thiếu file: {path.name}")
         book = load_workbook(quote, data_only=False)
         sheet = book[book.sheetnames[0]]
-        expected_formulas = ["=ROUND(G26*12%,0)", "=G26+G27", "=ROUND(G28*8%,0)", "=G28+G29"]
-        if [sheet[f"G{row}"].value for row in range(27, 31)] != expected_formulas:
+        N = sum(1 + len(section["items"]) for section in unit["sections"])
+        summary_start = 21 + max(1, N)
+        expected_formulas = [
+            f"=ROUND(G{summary_start}*12%,0)", 
+            f"=G{summary_start}+G{summary_start+1}", 
+            f"=ROUND(G{summary_start+2}*8%,0)", 
+            f"=G{summary_start+2}+G{summary_start+3}"
+        ]
+        actual_formulas = [sheet[f"G{row}"].value for row in range(summary_start + 1, summary_start + 5)]
+        if actual_formulas != expected_formulas:
             errors.append(f"{unit['name']}: công thức tổng không đúng")
         book.close()
         expected_money = f"{unit['afterTax']:,}"
