@@ -1,5 +1,7 @@
 import json
+import re
 import sqlite3
+import uuid
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
@@ -32,6 +34,8 @@ CREATE TABLE IF NOT EXISTS jobs (
   status TEXT NOT NULL,
   original_filename TEXT NOT NULL,
   upload_path TEXT NOT NULL,
+  template_name TEXT NOT NULL DEFAULT 'Template mặc định',
+  template_snapshot_path TEXT,
   output_path TEXT,
   unit_count INTEGER NOT NULL DEFAULT 0,
   error_message TEXT,
@@ -51,11 +55,23 @@ CREATE TABLE IF NOT EXISTS job_units (
   after_tax INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_job_units_job ON job_units(job_id);
+CREATE TABLE IF NOT EXISTS template_sets (
+  id TEXT PRIMARY KEY,
+  display_name TEXT NOT NULL,
+  normalized_name TEXT NOT NULL UNIQUE,
+  storage_path TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
 """
 
 
 def now_iso():
     return datetime.now(timezone.utc).isoformat()
+
+
+def normalize_template_name(value):
+    return re.sub(r"\s+", " ", str(value or "").strip()).casefold()
 
 
 class Database:
@@ -77,6 +93,18 @@ class Database:
     def initialize(self):
         with self.connect() as connection:
             connection.executescript(SCHEMA)
+            columns = {
+                row["name"] for row in connection.execute("PRAGMA table_info(jobs)")
+            }
+            if "template_name" not in columns:
+                connection.execute(
+                    "ALTER TABLE jobs ADD COLUMN template_name TEXT "
+                    "NOT NULL DEFAULT 'Template mặc định'"
+                )
+            if "template_snapshot_path" not in columns:
+                connection.execute(
+                    "ALTER TABLE jobs ADD COLUMN template_snapshot_path TEXT"
+                )
 
     def upsert_address(self, name, address, source_type="manual", source_url=None,
                        verification_status="verified", aliases=()):
@@ -134,13 +162,68 @@ class Database:
                 (needle,),
             ).fetchall()
 
-    def create_job(self, job_id, original_filename, upload_path, created_at, expires_at):
+    def create_job(
+        self, job_id, original_filename, upload_path, created_at, expires_at,
+        template_name="Template mặc định", template_snapshot_path=None,
+    ):
         with self.connect() as connection:
             connection.execute(
-                """INSERT INTO jobs(id,status,original_filename,upload_path,created_at,expires_at)
-                   VALUES (?, 'uploaded', ?, ?, ?, ?)""",
-                (job_id, original_filename, upload_path, created_at, expires_at),
+                """INSERT INTO jobs(
+                     id,status,original_filename,upload_path,template_name,
+                     template_snapshot_path,created_at,expires_at
+                   ) VALUES (?, 'uploaded', ?, ?, ?, ?, ?, ?)""",
+                (
+                    job_id, original_filename, upload_path, template_name,
+                    template_snapshot_path, created_at, expires_at,
+                ),
             )
+
+    def create_template_set(self, display_name, storage_path, set_id=None):
+        timestamp = now_iso()
+        set_id = set_id or str(uuid.uuid4())
+        with self.connect() as connection:
+            connection.execute(
+                """INSERT INTO template_sets(
+                     id,display_name,normalized_name,storage_path,created_at,updated_at
+                   ) VALUES (?,?,?,?,?,?)""",
+                (
+                    set_id, display_name.strip(), normalize_template_name(display_name),
+                    str(storage_path), timestamp, timestamp,
+                ),
+            )
+        return set_id
+
+    def get_template_set(self, set_id):
+        with self.connect() as connection:
+            return connection.execute(
+                "SELECT * FROM template_sets WHERE id=?", (set_id,)
+            ).fetchone()
+
+    def find_template_set_by_name(self, display_name):
+        with self.connect() as connection:
+            return connection.execute(
+                "SELECT * FROM template_sets WHERE normalized_name=?",
+                (normalize_template_name(display_name),),
+            ).fetchone()
+
+    def list_template_sets(self):
+        with self.connect() as connection:
+            return connection.execute(
+                "SELECT * FROM template_sets ORDER BY display_name COLLATE NOCASE"
+            ).fetchall()
+
+    def update_template_set(self, set_id, display_name, storage_path):
+        with self.connect() as connection:
+            connection.execute(
+                """UPDATE template_sets
+                   SET display_name=?,normalized_name=?,storage_path=?,updated_at=?
+                   WHERE id=?""",
+                (
+                    display_name.strip(), normalize_template_name(display_name),
+                    str(storage_path), now_iso(), set_id,
+                ),
+            )
+        return set_id
 
     def set_job_analysis(self, job_id, units):
         with self.connect() as connection:
