@@ -41,6 +41,30 @@ class WebTests(unittest.TestCase):
         document.save(stream)
         return stream.getvalue()
 
+    def create_job(self, csrf, template_set_id=""):
+        with Path("generator/fix.xlsx").open("rb") as handle:
+            response = self.client.post(
+                "/jobs",
+                data={"csrf": csrf, "template_set_id": template_set_id},
+                files={"file": ("fix.xlsx", handle)},
+                follow_redirects=False,
+            )
+        return response.headers["location"]
+
+    def complete_job(self, csrf):
+        job_url = self.create_job(csrf)
+        page = self.client.get(job_url)
+        page_csrf = re.search(
+            r'name="csrf" value="([^"]+)"', page.text
+        ).group(1)
+        generated = self.client.post(
+            f"{job_url}/generate",
+            data={"csrf": page_csrf},
+            follow_redirects=True,
+        )
+        self.assertIn("Trạng thái: completed", generated.text)
+        return job_url
+
     def test_password_protects_home(self):
         anonymous = TestClient(app)
         response = anonymous.get("/", follow_redirects=False)
@@ -150,6 +174,63 @@ class WebTests(unittest.TestCase):
             self.assertEqual(len(archive.namelist()), 63)
             self.assertIsNone(archive.testzip())
             self.assertTrue(all(info.flag_bits & 0x800 for info in archive.infolist()))
+
+    def test_completed_job_can_save_and_reuse_template_set(self):
+        csrf = self.login()
+        job_url = self.complete_job(csrf)
+        saved = self.client.post(
+            f"{job_url}/templates",
+            data={"csrf": csrf, "template_name": "Bộ tháng 7"},
+            follow_redirects=True,
+        )
+        self.assertIn("Đã lưu template “Bộ tháng 7”", saved.text)
+        record = database.find_template_set_by_name("bộ tháng 7")
+        self.assertIsNotNone(record)
+
+        home = self.client.get("/")
+        self.assertIn("Bộ tháng 7", home.text)
+        second_url = self.create_job(csrf, template_set_id=record["id"])
+        second_job, _ = database.get_job(second_url.rsplit("/", 1)[-1])
+        self.assertEqual(second_job["template_name"], "Bộ tháng 7")
+
+    def test_duplicate_template_name_requires_explicit_overwrite(self):
+        csrf = self.login()
+        job_url = self.complete_job(csrf)
+        first = self.client.post(
+            f"{job_url}/templates",
+            data={"csrf": csrf, "template_name": "Bộ ghi đè"},
+            follow_redirects=True,
+        )
+        self.assertIn("Đã lưu", first.text)
+        duplicate = self.client.post(
+            f"{job_url}/templates",
+            data={"csrf": csrf, "template_name": " bộ ghi đè "},
+        )
+        self.assertIn("Xác nhận ghi đè", duplicate.text)
+        confirmed = self.client.post(
+            f"{job_url}/templates",
+            data={
+                "csrf": csrf,
+                "template_name": "Bộ ghi đè",
+                "overwrite": "true",
+            },
+            follow_redirects=True,
+        )
+        self.assertIn("Đã ghi đè template “Bộ ghi đè”", confirmed.text)
+
+    def test_template_save_requires_completed_job_and_valid_csrf(self):
+        csrf = self.login()
+        job_url = self.create_job(csrf)
+        rejected = self.client.post(
+            f"{job_url}/templates",
+            data={"csrf": csrf, "template_name": "Chưa xong"},
+        )
+        self.assertEqual(rejected.status_code, 409)
+        bad_csrf = self.client.post(
+            f"{job_url}/templates",
+            data={"csrf": "wrong", "template_name": "Sai CSRF"},
+        )
+        self.assertEqual(bad_csrf.status_code, 403)
 
 
 if __name__ == "__main__":

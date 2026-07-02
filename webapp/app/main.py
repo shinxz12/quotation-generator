@@ -2,6 +2,7 @@ import asyncio
 from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 from typing import Optional
+from urllib.parse import quote
 
 from fastapi import BackgroundTasks, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
@@ -13,7 +14,7 @@ from .auth import csrf_token, require_login, verify_csrf, verify_password
 from .config import Settings
 from .db import Database
 from .jobs import JobService
-from .template_sets import TemplateService
+from .template_sets import TemplateService, TemplateSetExists
 
 BASE = Path(__file__).resolve().parents[1]
 settings = Settings()
@@ -135,13 +136,20 @@ async def upload_job(
 
 
 @app.get("/jobs/{job_id}", response_class=HTMLResponse)
-def job_page(request: Request, job_id: str):
+def job_page(
+    request: Request, job_id: str, template_result: str = "",
+    template_name: str = "",
+):
     require_login(request)
     job, units = database.get_job(job_id)
     if not job:
         raise HTTPException(404)
     return templates.TemplateResponse(request, "job.html", {
-        "job": job, "units": units, "csrf": csrf_token(request),
+        "job": job,
+        "units": units,
+        "csrf": csrf_token(request),
+        "template_result": template_result,
+        "template_name": template_name,
     })
 
 
@@ -184,6 +192,48 @@ def download(request: Request, job_id: str):
     if not path.is_file():
         raise HTTPException(410, "Output đã hết hạn")
     return FileResponse(path, filename="output.zip", media_type="application/zip")
+
+
+@app.post("/jobs/{job_id}/templates")
+def save_job_template(
+    request: Request,
+    job_id: str,
+    template_name: str = Form(...),
+    overwrite: bool = Form(False),
+    csrf: str = Form(...),
+):
+    require_login(request)
+    verify_csrf(request, csrf)
+    job, units = database.get_job(job_id)
+    if not job or job["status"] != "completed":
+        raise HTTPException(409, "Chỉ có thể lưu template từ job đã hoàn tất")
+    try:
+        saved = template_service.save_snapshot(
+            Path(job["template_snapshot_path"]), template_name, overwrite
+        )
+    except TemplateSetExists as error:
+        return templates.TemplateResponse(request, "job.html", {
+            "job": job,
+            "units": units,
+            "csrf": csrf_token(request),
+            "overwrite_candidate": {
+                "name": " ".join(template_name.split()),
+                "existing_name": error.display_name,
+            },
+        })
+    except ValueError as error:
+        return templates.TemplateResponse(request, "job.html", {
+            "job": job,
+            "units": units,
+            "csrf": csrf_token(request),
+            "template_error": str(error),
+        }, status_code=400)
+    result = "overwritten" if overwrite else "saved"
+    encoded_name = quote(saved["display_name"])
+    return RedirectResponse(
+        f"/jobs/{job_id}?template_result={result}&template_name={encoded_name}",
+        status_code=303,
+    )
 
 
 @app.get("/addresses", response_class=HTMLResponse)

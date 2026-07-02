@@ -4,11 +4,26 @@
 <title>Job {{ job.id }}</title><link rel="stylesheet" href="/static/app.css"></head>
 <body><header><a href="/">← Upload khác</a><strong>{{ job.original_filename }}</strong><a href="/addresses">Địa chỉ</a></header>
 <main><section class="card"><h1>Trạng thái: {{ job.status }}</h1>
-<p>{{ job.unit_count }} đơn vị · hết hạn {{ job.expires_at }}</p>
+<p>{{ job.unit_count }} đơn vị · Template: {{ job.template_name }} · hết hạn {{ job.expires_at }}</p>
 {% if job.error_message %}<div class="alert">{{ job.error_message }}</div>{% endif %}
+{% if template_error %}<div class="alert">{{ template_error }}</div>{% endif %}
+{% if template_result == 'saved' %}<div class="success">Đã lưu template “{{ template_name }}”</div>{% endif %}
+{% if template_result == 'overwritten' %}<div class="success">Đã ghi đè template “{{ template_name }}”</div>{% endif %}
 {% if job.status == 'ready' %}<form method="post" action="/jobs/{{ job.id }}/generate">
 <input type="hidden" name="csrf" value="{{ csrf }}"><button>Tạo hồ sơ ZIP</button></form>{% endif %}
-{% if job.status == 'completed' %}<a class="button" href="/jobs/{{ job.id }}/download">Tải output.zip</a>{% endif %}</section>
+{% if job.status == 'completed' %}<a class="button" href="/jobs/{{ job.id }}/download">Tải output.zip</a>
+<hr><h2>Lưu bộ template</h2>
+<form method="post" action="/jobs/{{ job.id }}/templates">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Tên template<input name="template_name" required></label>
+<button>Lưu thành template</button></form>
+{% if overwrite_candidate %}<div class="warning"><p>Template “{{ overwrite_candidate.existing_name }}” đã tồn tại. Xác nhận ghi đè toàn bộ 3 file?</p>
+<form method="post" action="/jobs/{{ job.id }}/templates">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<input type="hidden" name="template_name" value="{{ overwrite_candidate.name }}">
+<input type="hidden" name="overwrite" value="true">
+<button>Xác nhận ghi đè</button></form></div>{% endif %}
+{% endif %}</section>
 <section class="card"><h2>Đơn vị</h2><div class="table-wrap"><table><thead><tr><th>Tên</th><th>Trước thuế</th><th>VAT</th><th>Sau thuế</th><th>Địa chỉ</th></tr></thead><tbody>
 {% for unit in units %}<tr><td>{{ unit.unit_name }}</td><td>{{ "{:,}".format(unit.pre_tax) }}</td>
 <td>{{ "{:,}".format(unit.vat) }}</td><td>{{ "{:,}".format(unit.after_tax) }}</td><td>
