@@ -10,6 +10,7 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 from docx import Document
+from generator.generate_docs import generate_documents
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 FORMAT_ROOT = PROJECT_ROOT / "generator"
@@ -265,18 +266,20 @@ def generate_job(input_xlsx, output_root, addresses, template_root=FORMAT_ROOT):
         folder = output_root / unit["folderName"]
         folder.mkdir(parents=True, exist_ok=True)
         quote = folder / f"{unit['folderName']}_BG.xlsx"
-        quote_template = next(template_root.glob("BG_*.xlsx"), template_root / "BG_Xóm Chiếu.xlsx")
+        quote_template = template_root / "quote.xlsx"
         build_quote(unit, quote_template, quote)
         unit["quoteFile"] = str(quote)
     manifest = output_root / "manifest.json"
     manifest.write_text(json.dumps(units, ensure_ascii=False, indent=2))
     addresses_path = output_root / "addresses.json"
     addresses_path.write_text(json.dumps(addresses, ensure_ascii=False, indent=2))
-    subprocess.run([
-        sys.executable, str(FORMAT_ROOT / "generate_docs.py"),
-        "--manifest", str(manifest), "--output", str(output_root),
-        "--addresses", str(addresses_path),
-    ], check=True)
+    generate_documents(
+        manifest_path=manifest,
+        output=output_root,
+        addresses_path=addresses_path,
+        contract_template=template_root / "contract.docx",
+        acceptance_template=template_root / "acceptance.docx",
+    )
     validate_generated(units, output_root)
     expected = len(units) * 3
     zip_path = output_root.parent / "output.zip"

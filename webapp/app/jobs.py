@@ -58,7 +58,11 @@ class JobService:
             output_root = job_root / "output"
             try:
                 _, zip_path = await asyncio.to_thread(
-                    generate_job, Path(job["upload_path"]), output_root, addresses
+                    generate_job,
+                    Path(job["upload_path"]),
+                    output_root,
+                    addresses,
+                    template_root=Path(job["template_snapshot_path"]),
                 )
                 self.db.update_job(job_id, "completed", output_path=str(zip_path))
             except Exception as error:
@@ -74,4 +78,3 @@ class JobService:
             if zip_path.exists():
                 zip_path.unlink()
             self.db.delete_job(job["id"])
-

@@ -142,6 +142,41 @@ def make_document(template, destination, unit, table_index, address):
     doc.save(destination)
 
 
+def generate_documents(
+    manifest_path,
+    output,
+    addresses_path=None,
+    contract_template=CONTRACT_TEMPLATE,
+    acceptance_template=ACCEPTANCE_TEMPLATE,
+):
+    output = Path(output)
+    manifest_path = Path(manifest_path)
+    units = json.loads(manifest_path.read_text())
+    addresses = dict(ADDRESSES)
+    if addresses_path:
+        addresses.update(json.loads(Path(addresses_path).read_text()))
+    for unit in units:
+        folder = output / unit["folderName"]
+        folder.mkdir(parents=True, exist_ok=True)
+        contract = folder / f"{unit['folderName']}_HDDV.docx"
+        acceptance = folder / f"{unit['folderName']}_BBNT.docx"
+        if unit["name"] not in addresses:
+            raise ValueError(f"Thiếu địa chỉ: {unit['name']}")
+        make_document(
+            Path(contract_template), contract, unit, 3, addresses[unit["name"]]
+        )
+        make_document(
+            Path(acceptance_template), acceptance, unit, 1, addresses[unit["name"]]
+        )
+        unit["contractFile"] = str(contract)
+        unit["acceptanceFile"] = str(acceptance)
+    manifest_path.write_text(json.dumps(units, ensure_ascii=False, indent=2))
+    print(
+        f"Generated {len(units)} contracts and "
+        f"{len(units)} acceptance records."
+    )
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--manifest", default=str(OUTPUT / "manifest.json"))
@@ -150,24 +185,13 @@ def main():
     parser.add_argument("--acceptance-template", default=str(ACCEPTANCE_TEMPLATE))
     parser.add_argument("--addresses")
     args = parser.parse_args()
-    output = Path(args.output)
-    units = json.loads(Path(args.manifest).read_text())
-    addresses = dict(ADDRESSES)
-    if args.addresses:
-        addresses.update(json.loads(Path(args.addresses).read_text()))
-    for unit in units:
-        folder = output / unit["folderName"]
-        folder.mkdir(parents=True, exist_ok=True)
-        contract = folder / f"{unit['folderName']}_HDDV.docx"
-        acceptance = folder / f"{unit['folderName']}_BBNT.docx"
-        if unit["name"] not in addresses:
-            raise SystemExit(f"Thiếu địa chỉ: {unit['name']}")
-        make_document(Path(args.contract_template), contract, unit, 3, addresses[unit["name"]])
-        make_document(Path(args.acceptance_template), acceptance, unit, 1, addresses[unit["name"]])
-        unit["contractFile"] = str(contract)
-        unit["acceptanceFile"] = str(acceptance)
-    Path(args.manifest).write_text(json.dumps(units, ensure_ascii=False, indent=2))
-    print(f"Generated {len(units)} contracts and {len(units)} acceptance records.")
+    generate_documents(
+        manifest_path=Path(args.manifest),
+        output=Path(args.output),
+        addresses_path=Path(args.addresses) if args.addresses else None,
+        contract_template=Path(args.contract_template),
+        acceptance_template=Path(args.acceptance_template),
+    )
 
 
 if __name__ == "__main__":

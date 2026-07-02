@@ -2,12 +2,15 @@ import tempfile
 import unittest
 from io import BytesIO
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from docx import Document
 from fastapi import UploadFile
 from openpyxl import Workbook, load_workbook
 
 from webapp.app.db import Database
+from webapp.app.jobs import JobService
 from webapp.app.template_sets import TemplateService, TemplateSetExists
 
 
@@ -138,6 +141,43 @@ class TemplateServiceTests(unittest.IsolatedAsyncioTestCase):
         for name in ("", "   ", "template mặc định"):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 self.service.save_snapshot(snapshot, name, overwrite=False)
+
+
+class JobTemplateSnapshotTests(unittest.IsolatedAsyncioTestCase):
+    async def test_generate_passes_job_template_snapshot_to_pipeline(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            snapshot = root / "templates"
+            snapshot.mkdir()
+
+            class FakeDatabase:
+                def get_job(self, job_id):
+                    return ({
+                        "id": job_id,
+                        "status": "ready",
+                        "upload_path": str(root / "input.xlsx"),
+                        "template_snapshot_path": str(snapshot),
+                    }, [{
+                        "unit_name": "UBND Test",
+                        "address_snapshot": "Số 1 Đường A",
+                    }])
+
+                def update_job(self, *args, **kwargs):
+                    return None
+
+            service = JobService(
+                FakeDatabase(),
+                SimpleNamespace(work_root=root, max_upload_mb=1),
+            )
+            with patch(
+                "webapp.app.jobs.generate_job",
+                return_value=([], root / "output.zip"),
+            ) as generate:
+                await service.generate("job")
+            self.assertEqual(
+                generate.call_args.kwargs["template_root"],
+                snapshot,
+            )
 
 
 if __name__ == "__main__":
