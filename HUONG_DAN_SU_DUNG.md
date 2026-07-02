@@ -1,5 +1,28 @@
 # Hướng dẫn tạo bộ 3 file (Hợp đồng / Biên bản / Báo giá) cho từng UBND
 
+## Dùng template tùy chỉnh trên giao diện web
+
+Khi upload file dữ liệu, chọn một bộ trong mục **Bộ template**. Nếu không chọn
+bộ đã lưu, hệ thống dùng ba file mặc định trong `generator/`.
+
+Có thể tải lên riêng từng file:
+
+- báo giá `.xlsx`;
+- hợp đồng `.docx`;
+- biên bản nghiệm thu `.docx`.
+
+File được tải lên sẽ thay riêng file tương ứng. File không tải lên được kế thừa
+từ bộ đang chọn. Hệ thống chụp một bản đủ ba file cho job, nên việc ghi đè bộ đã
+lưu sau đó không làm thay đổi job đang chạy.
+
+Sau khi job ở trạng thái `completed`, nhập tên tại **Lưu bộ template** để dùng
+lại. Nếu tên đã tồn tại, hệ thống yêu cầu xác nhận trước khi thay cả ba file.
+`Template mặc định` không thể bị ghi đè.
+
+Template tùy chỉnh vẫn phải giữ các vị trí bảng và chuỗi mẫu mà generator dùng
+để điền dữ liệu. File đúng định dạng nhưng thay đổi cấu trúc không tương thích
+sẽ làm job chuyển sang `failed` và hiển thị lỗi.
+
 ## Cấu trúc thư mục
 
 ```
