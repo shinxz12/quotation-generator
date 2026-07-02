@@ -6,10 +6,12 @@ import zipfile
 from io import BytesIO
 from pathlib import Path
 
+from docx import Document
 from fastapi.testclient import TestClient
 TEMP = tempfile.TemporaryDirectory()
 os.environ["DATABASE_PATH"] = str(Path(TEMP.name) / "app.db")
 os.environ["WORK_ROOT"] = str(Path(TEMP.name) / "jobs")
+os.environ["TEMPLATE_ROOT"] = str(Path(TEMP.name) / "templates")
 os.environ["SECURE_COOKIE"] = "0"
 os.environ["APP_PASSWORD"] = "Pass@123"
 
@@ -32,11 +34,74 @@ class WebTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         return re.search(r'name="csrf" value="([^"]+)"', response.text).group(1)
 
+    def docx_bytes(self, text):
+        stream = BytesIO()
+        document = Document()
+        document.add_paragraph(text)
+        document.save(stream)
+        return stream.getvalue()
+
     def test_password_protects_home(self):
         anonymous = TestClient(app)
         response = anonymous.get("/", follow_redirects=False)
         self.assertEqual(response.status_code, 303)
         self.assertEqual(response.headers["location"], "/login")
+
+    def test_home_lists_template_controls(self):
+        self.login()
+        response = self.client.get("/")
+        self.assertIn("Template mặc định", response.text)
+        self.assertIn('name="template_set_id"', response.text)
+        self.assertIn('name="quote_template"', response.text)
+        self.assertIn('name="contract_template"', response.text)
+        self.assertIn('name="acceptance_template"', response.text)
+
+    def test_create_job_snapshots_individual_override(self):
+        csrf = self.login()
+        with Path("generator/fix.xlsx").open("rb") as handle:
+            response = self.client.post(
+                "/jobs",
+                data={"csrf": csrf, "template_set_id": ""},
+                files={
+                    "file": (
+                        "fix.xlsx", handle,
+                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    ),
+                    "contract_template": (
+                        "custom.docx", self.docx_bytes("CUSTOM CONTRACT"),
+                        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    ),
+                },
+                follow_redirects=False,
+            )
+        job_id = response.headers["location"].rsplit("/", 1)[-1]
+        job, _ = database.get_job(job_id)
+        snapshot = Path(job["template_snapshot_path"])
+        self.assertIn(
+            "CUSTOM CONTRACT",
+            "\n".join(
+                paragraph.text
+                for paragraph in Document(snapshot / "contract.docx").paragraphs
+            ),
+        )
+        self.assertTrue((snapshot / "quote.xlsx").is_file())
+        self.assertTrue((snapshot / "acceptance.docx").is_file())
+
+    def test_invalid_template_upload_returns_400_without_job(self):
+        csrf = self.login()
+        before = set(Path(os.environ["WORK_ROOT"]).glob("*"))
+        with Path("generator/fix.xlsx").open("rb") as handle:
+            response = self.client.post(
+                "/jobs",
+                data={"csrf": csrf},
+                files={
+                    "file": ("fix.xlsx", handle),
+                    "contract_template": ("broken.docx", b"not-office"),
+                },
+            )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("Hợp đồng", response.text)
+        self.assertEqual(set(Path(os.environ["WORK_ROOT"]).glob("*")), before)
 
     def test_missing_address_blocks_then_manual_address_unlocks(self):
         csrf = self.login()

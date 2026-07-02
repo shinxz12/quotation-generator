@@ -13,12 +13,15 @@ GENERATION_LOCK = asyncio.Lock()
 
 
 class JobService:
-    def __init__(self, database, settings):
+    def __init__(self, database, settings, template_service=None):
         self.db = database
         self.settings = settings
+        self.template_service = template_service
         self.settings.work_root.mkdir(parents=True, exist_ok=True)
 
-    async def create_from_upload(self, upload: UploadFile):
+    async def create_from_upload(
+        self, upload: UploadFile, template_set_id="", template_uploads=None
+    ):
         if not upload.filename or not upload.filename.lower().endswith(".xlsx"):
             raise ValueError("Chỉ chấp nhận file .xlsx")
         content = await upload.read(self.settings.max_upload_mb * 1024 * 1024 + 1)
@@ -31,10 +34,19 @@ class JobService:
         job_root.mkdir(parents=True)
         input_path = job_root / "input.xlsx"
         input_path.write_bytes(content)
+        try:
+            snapshot_path, template_name = await self.template_service.create_snapshot(
+                job_root, template_set_id, template_uploads or {}
+            )
+        except Exception:
+            shutil.rmtree(job_root, ignore_errors=True)
+            raise
         now = datetime.now(timezone.utc)
         self.db.create_job(
             job_id, upload.filename, str(input_path), now.isoformat(),
             (now + timedelta(hours=self.settings.retention_hours)).isoformat(),
+            template_name=template_name,
+            template_snapshot_path=str(snapshot_path),
         )
         try:
             units = await asyncio.to_thread(parse_source, input_path)

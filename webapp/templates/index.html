@@ -8,4 +8,14 @@
 {% if error %}<div class="alert">{{ error }}</div>{% endif %}
 <form method="post" action="/jobs" enctype="multipart/form-data">
 <input type="hidden" name="csrf" value="{{ csrf }}"><label>File .xlsx<input type="file" name="file" accept=".xlsx" required></label>
+<fieldset><legend>Template hồ sơ</legend>
+<label>Bộ template<select name="template_set_id">
+{% for template_set in template_sets %}<option value="{{ template_set.id }}" {% if selected_template_set_id == template_set.id %}selected{% endif %}>{{ template_set.display_name }}</option>{% endfor %}
+</select></label>
+<p class="muted field-help">File tải lên sẽ thay riêng file tương ứng; file không tải lên được lấy từ bộ đã chọn.</p>
+<div class="template-grid">
+<label>Báo giá tùy chỉnh<input type="file" name="quote_template" accept=".xlsx"></label>
+<label>Hợp đồng tùy chỉnh<input type="file" name="contract_template" accept=".docx"></label>
+<label>Biên bản tùy chỉnh<input type="file" name="acceptance_template" accept=".docx"></label>
+</div></fieldset>
 <button>Phân tích file</button></form></main></body></html>

@@ -1,6 +1,7 @@
 import asyncio
 from contextlib import asynccontextmanager, suppress
 from pathlib import Path
+from typing import Optional
 
 from fastapi import BackgroundTasks, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
@@ -12,11 +13,15 @@ from .auth import csrf_token, require_login, verify_csrf, verify_password
 from .config import Settings
 from .db import Database
 from .jobs import JobService
+from .template_sets import TemplateService
 
 BASE = Path(__file__).resolve().parents[1]
 settings = Settings()
 database = Database(settings.database_path)
-service = JobService(database, settings)
+template_service = TemplateService(
+    database, settings.template_root, BASE.parent / "generator", settings.max_upload_mb
+)
+service = JobService(database, settings, template_service)
 templates = Jinja2Templates(directory=str(BASE / "templates"))
 
 
@@ -88,18 +93,42 @@ def logout(request: Request, csrf: str = Form(...)):
 @app.get("/", response_class=HTMLResponse)
 def index(request: Request):
     require_login(request)
-    return templates.TemplateResponse(request, "index.html", {"csrf": csrf_token(request)})
+    return templates.TemplateResponse(request, "index.html", {
+        "csrf": csrf_token(request),
+        "template_sets": template_service.list_options(),
+    })
 
 
 @app.post("/jobs")
-async def upload_job(request: Request, file: UploadFile = File(...), csrf: str = Form(...)):
+async def upload_job(
+    request: Request,
+    file: UploadFile = File(...),
+    csrf: str = Form(...),
+    template_set_id: str = Form(""),
+    quote_template: Optional[UploadFile] = File(None),
+    contract_template: Optional[UploadFile] = File(None),
+    acceptance_template: Optional[UploadFile] = File(None),
+):
     require_login(request)
     verify_csrf(request, csrf)
     try:
-        job_id = await service.create_from_upload(file)
+        job_id = await service.create_from_upload(
+            file,
+            template_set_id=template_set_id,
+            template_uploads={
+                "quote": quote_template,
+                "contract": contract_template,
+                "acceptance": acceptance_template,
+            },
+        )
     except ValueError as error:
         return templates.TemplateResponse(
-            request, "index.html", {"csrf": csrf_token(request), "error": str(error)},
+            request, "index.html", {
+                "csrf": csrf_token(request),
+                "error": str(error),
+                "template_sets": template_service.list_options(),
+                "selected_template_set_id": template_set_id,
+            },
             status_code=400,
         )
     return RedirectResponse(f"/jobs/{job_id}", status_code=303)
