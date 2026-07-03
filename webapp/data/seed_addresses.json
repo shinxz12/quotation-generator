@@ -355,11 +355,13 @@
     "verification_status": "needs_review"
   },
   {
-    "name": "UBND Phường Bình Dã",
+    "name": "UBND Xã Bình Giã",
     "address": "Hàng 1, Ấp Vĩnh Bình, Xã Bình Giã, TP. Hồ Chí Minh",
     "source_type": "secondary",
     "verification_status": "needs_review",
     "aliases": [
+      "Xã Bình Giã",
+      "UBND Phường Bình Dã",
       "Phường Bình Dã"
     ]
   },

@@ -19,6 +19,7 @@ ADDRESSES = {
     "UBND Gia Định": "Số 58 Hoàng Hoa Thám, Phường Gia Định, TP. Hồ Chí Minh",
     "UBND Tân Thuận": "Số 342 Huỳnh Tấn Phát, Phường Tân Thuận, TP. Hồ Chí Minh",
     "UBND Bà Điểm": "Số 14/9 Phan Văn Hớn, Xã Bà Điểm, TP. Hồ Chí Minh",
+    "UBND Xã Bình Giã": "Hàng 1, Ấp Vĩnh Bình, Xã Bình Giã, TP. Hồ Chí Minh",
     "UBND Phường Bình Dã": "Hàng 1, Ấp Vĩnh Bình, Xã Bình Giã, TP. Hồ Chí Minh",
     "UBND Bàn cờ": "Số 296-298 Nguyễn Thiện Thuật, Phường Bàn Cờ, TP. Hồ Chí Minh",
     "UBND Xuân Hòa": "Số 99-99A Trần Quốc Thảo, Phường Xuân Hòa, TP. Hồ Chí Minh",
@@ -129,10 +130,15 @@ def make_document(template, destination, unit, table_index, address):
     month = unit["dateIso"][5:7]
     replacements = [
         ("011006/2026/HDDV/ SUNEDU -TECHINO/FIX", unit["contractNo"]),
+        ("010806/2026/HDDV/ SUNEDU -TECHINO/FIX", unit["contractNo"]),
         ("UBND Xóm Chiếu", unit["name"]),
+        ("UBND Phường Sài Gòn", unit["name"]),
         ("18 Đoàn Như Hài, Phường Xóm Chiếu, TP. Hồ Chí Minh", address.replace("Số ", "", 1)),
+        ("45-47 Lê Duẩn, Phường Sài Gòn, TP. Hồ Chí Minh", address.replace("Số ", "", 1)),
         ("7,136,640", fmt(unit["afterTax"])),
+        ("3,628,800", fmt(unit["afterTax"])),
         ("Bảy triệu một trăm ba mươi sáu nghìn sáu trăm bốn mươi đồng", unit["amountWords"]),
+        ("Ba triệu sáu trăm hai mươi tám nghìn tám trăm đồng", unit["amountWords"]),
         ("ngày      tháng      năm 2026", f"ngày {day} tháng {month} năm 2026"),
         ("ngày     tháng      năm 2026", f"ngày {day} tháng {month} năm 2026"),
         ("ngày      tháng     năm 2026", f"ngày {day} tháng {month} năm 2026"),
